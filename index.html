@@ -1,0 +1,168 @@
+HTML
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moon Store - Katalog Akun Gaming</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#09080d;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:22px 18px;
+ background:linear-gradient(135deg,#21101f,#09080d);
+ border-bottom:1px solid #402039;
+}
+.brand{font-size:27px;font-weight:900;color:#ff55bd}
+.brand span{color:white}
+header p{color:#b9aab7;font-size:13px}
+.hero{
+ margin:16px;padding:23px 18px;border-radius:18px;
+ background:linear-gradient(135deg,#ed42a5,#761b75,#201027);
+}
+.hero h1{font-size:29px;margin:0 0 10px}
+.hero p{font-size:14px;line-height:1.5}
+.hero b{color:#fff1a8}
+.container{padding:8px 16px 35px}
+.search{
+ width:100%;padding:15px;border-radius:12px;
+ border:1px solid #493044;background:#17131c;
+ color:white;font-size:15px;outline:none;
+}
+.filters{display:flex;gap:9px;margin:15px 0;flex-wrap:wrap}
+.filters button{
+ border:1px solid #453044;background:#19141d;
+ color:white;padding:11px 16px;border-radius:30px;
+}
+.filters button.active{background:#ed329c;border-color:#ed329c}
+.section-title{font-size:20px;margin:22px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.item{
+ background:#17131c;border:1px solid #382438;
+ border-radius:15px;overflow:hidden;
+}
+.item img{
+ width:100%;height:125px;object-fit:cover;
+ background:#29202d;
+}
+.info{padding:11px}
+.info h3{font-size:14px;margin:0 0 8px}
+.price{color:#ff66bd;font-weight:bold;font-size:16px}
+.status{font-size:11px;color:#66edaa;margin-top:8px}
+.order{
+ display:block;text-align:center;text-decoration:none;
+ background:#e9349b;color:white;padding:10px;
+ border-radius:9px;font-size:12px;
+ font-weight:bold;margin-top:10px;
+}
+.empty{display:none;color:#b9aab7;text-align:center;padding:30px}
+footer{
+ text-align:center;padding:25px;color:#998b9b;
+ border-top:1px solid #302331;font-size:12px;
+}
+@media(min-width:700px){
+ .container{max-width:950px;margin:auto}
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .hero{max-width:914px;margin:20px auto}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="brand">MOON <span>STORE</span></div>
+ <p>MARKETPLACE AKUN GAMING</p>
+</header>
+
+<section class="hero">
+ <h1>WELCOME TO MOON STORE</h1>
+ <p>Temukan akun gaming favoritmu di sini.<br>
+ <b>Stok terbatas, jangan sampai kehabisan!</b></p>
+</section>
+
+<main class="container">
+ <input class="search" id="search"
+ placeholder="Cari akun atau harga..." oninput="filterStock()">
+
+ <div class="filters">
+  <button class="active" onclick="setCategory('Semua',this)">Semua</button>
+  <button onclick="setCategory('FF',this)">Free Fire</button>
+  <button onclick="setCategory('ML',this)">Mobile Legends</button>
+ </div>
+
+ <h2 class="section-title">🔥 Stok Akun Terbaru</h2>
+
+ <div class="grid" id="catalog">
+
+  <article class="item" data-category="FF">
+   <img src="https://placehold.co/500x300/241329/ff66bd?text=FREE+FIRE"
+   alt="Akun Free Fire">
+   <div class="info">
+    <h3>Akun Free Fire #001</h3>
+    <div class="price">Rp 150.000</div>
+    <div class="status">● Tersedia</div>
+    <a class="order" href="#" onclick="order('Akun Free Fire #001');return false">PESAN SEKARANG</a>
+   </div>
+  </article>
+
+  <article class="item" data-category="ML">
+   <img src="https://placehold.co/500x300/241329/ff66bd?text=MOBILE+LEGENDS"
+   alt="Akun Mobile Legends">
+   <div class="info">
+    <h3>Akun Mobile Legends #001</h3>
+    <div class="price">Rp 200.000</div>
+    <div class="status">● Tersedia</div>
+    <a class="order" href="#" onclick="order('Akun Mobile Legends #001');return false">PESAN SEKARANG</a>
+   </div>
+  </article>
+
+ </div>
+
+ <div class="empty" id="empty">Stok tidak ditemukan.</div>
+</main>
+
+<footer>
+ <b>MOON STORE</b><br><br>
+ Terima kasih sudah berkunjung!<br>
+ © 2026 Moon Store
+</footer>
+
+<script>
+let category='Semua';
+
+function setCategory(value,button){
+ category=value;
+ document.querySelectorAll('.filters button')
+ .forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+ filterStock();
+}
+
+function filterStock(){
+ let query=document.getElementById('search').value.toLowerCase();
+ let items=document.querySelectorAll('.item');
+ let shown=0;
+
+ items.forEach(item=>{
+  let matchCategory=category==='Semua'||item.dataset.category===category;
+  let matchText=item.innerText.toLowerCase().includes(query);
+  item.style.display=matchCategory&&matchText?'block':'none';
+  if(matchCategory&&matchText)shown++;
+ });
+ document.getElementById('empty').style.display=shown?'none':'block';
+}
+
+function order(product){
+ const phone='628XXXXXXXXXX';
+ const message='Halo Moon Store, saya tertarik membeli '+product;
+ window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(message),'_blank');
+}
+</script>
+
+</body>
+  </html>
+  
