@@ -1,193 +1,245 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Moon Store - Katalog Akun Gaming</title>
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#09080d;color:white;
- font-family:Arial,sans-serif;
-}
-header{
- padding:22px 18px;
- background:linear-gradient(135deg,#21101f,#09080d);
- border-bottom:1px solid #402039;
-}
-.brand{font-size:27px;font-weight:900;color:#ff55bd}
-.brand span{color:white}
-header p{color:#b9aab7;font-size:13px}
-.hero{
- margin:16px;padding:23px 18px;border-radius:18px;
- background:linear-gradient(135deg,#ed42a5,#761b75,#201027);
-}
-.hero h1{font-size:29px;margin:0 0 10px}
-.hero p{font-size:14px;line-height:1.5}
-.hero b{color:#fff1a8}
-.container{padding:8px 16px 35px}
-.search{
- width:100%;padding:15px;border-radius:12px;
- border:1px solid #493044;background:#17131c;
- color:white;font-size:15px;outline:none;
-}
-.filters{display:flex;gap:9px;margin:15px 0;flex-wrap:wrap}
-.filters button{
- border:1px solid #453044;background:#19141d;
- color:white;padding:11px 16px;border-radius:30px;
-}
-.filters button.active{background:#ed329c;border-color:#ed329c}
-.section-title{font-size:20px;margin:22px 0 14px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.item{
- background:#17131c;border:1px solid #382438;
- border-radius:15px;overflow:hidden;
-}
-.item img{
- width:100%;height:125px;object-fit:cover;
- background:#29202d;
-}
-.info{padding:11px}
-.info h3{font-size:14px;margin:0 0 8px}
-.price{color:#ff66bd;font-weight:bold;font-size:16px}
-.status{font-size:11px;color:#66edaa;margin-top:8px}
-.order{
- display:block;text-align:center;text-decoration:none;
- background:#e9349b;color:white;padding:10px;
- border-radius:9px;font-size:12px;
- font-weight:bold;margin-top:10px;
-}
-.empty{display:none;color:#b9aab7;text-align:center;padding:30px}
-footer{
- text-align:center;padding:25px;color:#998b9b;
- border-top:1px solid #302331;font-size:12px;
-}
-@media(min-width:700px){
- .container{max-width:950px;margin:auto}
- .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
- .hero{max-width:914px;margin:20px auto}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moon Store - Marketplace Akun Gaming</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            moon: {
+              bg: '#09080d',
+              card: '#15101c',
+              border: '#2e1f3a',
+              pink: '#ff2e93',
+              purple: '#7c1fa2',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      background: #09080d;
+      color: #ffffff;
+      font-family: 'Inter', system-ui, sans-serif;
+      margin: 0;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    /* Animasi Ticker Promo Berjalan */
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marquee 18s linear infinite;
+    }
+    /* Animasi Mengambang Halus */
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatY 3s ease-in-out infinite;
+    }
+    /* Animasi Kilau Cahaya (Shimmer) */
+    @keyframes shimmer {
+      0% { transform: translateX(-120%); }
+      100% { transform: translateX(260%); }
+    }
+    .animate-shimmer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.20), transparent);
+      animation: shimmer 3.2s infinite;
+      pointer-events: none;
+    }
+    /* Animasi Denyut Cahaya (Pulse Glow) */
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 46, 147, 0.45); }
+      50% { box-shadow: 0 0 18px 3px rgba(255, 46, 147, 0.55); }
+    }
+    .animate-glow {
+      animation: pulseGlow 2.4s ease-in-out infinite;
+    }
+    /* Animasi Perpindahan Tab */
+    @keyframes tabSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tab-animate {
+      animation: tabSlideUp 0.28s ease-out;
+    }
+  </style>
 </head>
-<body>
-
-<header>
- <div class="brand">MOON <span>STORE</span></div>
- <p>MARKETPLACE AKUN GAMING</p>
-</header>
-
-<section class="hero">
- <h1>WELCOME TO MOON STORE</h1>
- <p>Temukan akun gaming favoritmu di sini.<br>
- <b>Stok terbatas, jangan sampai kehabisan!</b></p>
-</section>
-
-<main class="container">
- <input class="search" id="search"
- placeholder="Cari akun atau harga..." oninput="filterStock()">
-
- <div class="filters">
-  <button class="active" onclick="setCategory('Semua',this)">Semua</button>
-  <button onclick="setCategory('FF',this)">Free Fire</button>
-  <button onclick="setCategory('ML',this)">Mobile Legends</button>
- </div>
-
- <h2 class="section-title">🔥 Stok Akun Terbaru</h2>
-
- <div class="grid" id="catalog">
-  <!-- Produk dari Supabase akan muncul di sini -->
- </div>
-
- <div class="empty" id="empty">Stok tidak ditemukan.</div>
-</main>
-
-<footer>
- <b>MOON STORE</b><br><br>
- Terima kasih sudah berkunjung!<br>
- © 2026 Moon Store
-</footer>
-
-<script>
-// === KONFIGURASI SUPABASE ===
-const SUPABASE_URL = "https://melmejgyjylgkvnjsliv.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_yJBfEIWFT_XCpcLUNRBzEg_bxoWj4dx";
-const NOMOR_WA = "628975282314";
-
-let category = 'Semua';
-let semuaProduk = [];
-
-// Ambil data dari Supabase saat halaman dimuat
-async function muatProdukDariSupabase() {
-  try {
-    const res = await fetch(SUPABASE_URL + '/rest/v1/products?select=*', {
-      headers: { 'apikey': SUPABASE_ANON_KEY }
-    });
-    semuaProduk = await res.json();
-    tampilkanProduk();
-  } catch (err) {
-    console.error('Gagal ambil data:', err);
-    document.getElementById('catalog').innerHTML = '<p style="color:#ff66bd;text-align:center;grid-column:1/-1">Gagal memuat produk. Cek kunci API kamu!</p>';
-  }
-}
-
-// Tampilkan produk ke halaman
-function tampilkanProduk() {
-  const katalog = document.getElementById('catalog');
-  katalog.innerHTML = '';
-
-  if (semuaProduk.length === 0) {
-    katalog.innerHTML = '<p style="color:#999;text-align:center;grid-column:1/-1">Belum ada produk. Tambahkan dulu di Supabase!</p>';
-    return;
-  }
-
-  semuaProduk.forEach(p => {
-    const kartu = document.createElement('article');
-    kartu.className = 'item';
-    kartu.dataset.category = p.category;
-    kartu.innerHTML = `
-      <img src="${p.image_url || 'https://placehold.co/500x300/241329/ff66bd?text=' + encodeURIComponent(p.name)}" alt="${p.name}">
-      <div class="info">
-        <h3>${p.name}</h3>
-        <div class="price">Rp ${Number(p.price).toLocaleString('id-ID')}</div>
-        <div class="status">${p.in_stock ? '● Tersedia' : '● Habis'}</div>
-        <a class="order" href="#" onclick="order('${p.name}');return false">PESAN SEKARANG</a>
+<body class="min-h-screen bg-[#09080d] text-white flex justify-center">
+  <!-- Container Bergaya Aplikasi Mobile -->
+  <div class="w-full max-w-[480px] min-h-screen bg-[#09080d] relative pb-24 shadow-2xl border-x border-[#1e1526]">
+    <!-- ==================== TICKER PROMO ATAS ==================== -->
+    <div id="feat-ticker" class="sticky top-0 z-40 bg-[#140d1a]/95 backdrop-blur-md border-b border-moon-border px-3 py-2 flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-moon-pink animate-ping shrink-0"></span>
+      <div class="overflow-hidden flex-1 text-[11px] font-semibold text-pink-200">
+        <div class="animate-marquee gap-8">
+          <span>🔥 MOON STORE — Akun FF Sultan & MLBB Ready • 100% Amanah & Jujur</span>
+          <span>⚡ Transaksi Cepat via WhatsApp • Anti Tipu & Bergaransi</span>
+          <span>🔥 MOON STORE — Akun FF Sultan & MLBB Ready • 100% Amanah & Jujur</span>
+          <span>⚡ Transaksi Cepat via WhatsApp • Anti Tipu & Bergaransi</span>
+        </div>
       </div>
-    `;
-    katalog.appendChild(kartu);
-  });
-
-  filterStock();
-}
-
-function setCategory(value, button) {
-  category = value;
-  document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active'));
-  button.classList.add('active');
-  filterStock();
-}
-
-function filterStock() {
-  const query = document.getElementById('search').value.toLowerCase();
-  const items = document.querySelectorAll('.item');
-  let shown = 0;
-
-  items.forEach(item => {
-    const matchCategory = category === 'Semua' || item.dataset.category === category;
-    const matchText = item.innerText.toLowerCase().includes(query);
-    item.style.display = matchCategory && matchText ? 'block' : 'none';
-    if (matchCategory && matchText) shown++;
-  });
-  document.getElementById('empty').style.display = shown ? 'none' : 'block';
-}
-
-function order(product) {
-  const message = 'Halo Moon Store, saya tertarik membeli ' + product;
-  window.open('https://wa.me/' + NOMOR_WA + '?text=' + encodeURIComponent(message), '_blank');
-}
-
-// Jalankan saat halaman selesai dimuat
-document.addEventListener('DOMContentLoaded', muatProdukDariSupabase);
-</script>
-
-</body>
-</html>
+      <button onclick="switchTab('katalog')" class="animate-glow bg-moon-pink text-white font-black px-2.5 py-0.5 rounded-full shrink-0 text-[9px] cursor-pointer">BELI</button>
+    </div>
+    <!-- ==================== TAB: BERANDA ==================== -->
+    <section id="tab-beranda" class="tab-animate p-3.5 space-y-3.5">
+      <!-- Kartu Sambutan -->
+      <div class="rounded-2xl p-4 bg-gradient-to-br from-[#281233] via-[#171020] to-[#120d18] border border-moon-border flex items-center justify-between gap-3">
+        <div>
+          <div class="text-[11px] font-bold text-moon-pink uppercase tracking-wider">Official Marketplace</div>
+          <h1 class="text-xl font-black mt-0.5">Halo Sultan! 👋</h1>
+          <p class="text-[11px] text-[#b4a4c2] mt-1 leading-relaxed">
+            Selamat datang di <b class="text-white">Moon Store</b>. Beli akun gaming impianmu dengan aman & terpercaya.
+          </p>
+        </div>
+        <img src="https://placehold.co/160x160/1f1229/ff66bd?text=MOON" alt="Logo Moon Store" class="w-16 h-16 rounded-2xl object-cover border-2 border-moon-pink/60 shadow-lg shadow-pink-500/20 shrink-0 animate-float">
+      </div>
+      <!-- Banner Geser Otomatis -->
+      <div id="feat-banner-wrap" class="space-y-1.5">
+        <div id="feat-banner" class="flex gap-2.5 overflow-x-auto no-scrollbar pb-0.5 scroll-smooth snap-x snap-mandatory">
+          <!-- Slide 1 -->
+          <div class="snap-start shrink-0 w-full animate-shimmer relative overflow-hidden rounded-2xl p-4 bg-gradient-to-r from-[#ff2e93] via-[#9c1d7e] to-[#281036] flex items-center justify-between gap-3 border border-white/15">
+            <div class="relative z-10 flex-1">
+              <div class="inline-flex items-center gap-1.5 bg-black/30 px-2.5 py-0.5 rounded-full text-[9px] font-black text-yellow-200 uppercase tracking-wider">
+                <span class="w-1.5 h-1.5 rounded-full bg-yellow-300 animate-pulse"></span>
+                100% Amanah & Jujur
+              </div>
+              <h2 class="text-sm font-black mt-1.5 leading-snug">Selamat Datang di Moon Store</h2>
+              <p class="text-[10px] text-white/90 mt-1 leading-relaxed">
+                Kami mengutamakan kejujuran. Semua akun dicek rapi sebelum dikirim agar transaksi aman & nyaman.
+              </p>
+            </div>
+            <img src="https://placehold.co/160x160/1f1229/ffffff?text=MOON" alt="Banner Moon Store" class="animate-float relative z-10 w-16 h-16 rounded-xl object-cover border-2 border-white/30 shadow-lg shrink-0">
+          </div>
+          <!-- Slide 2 -->
+          <div class="snap-start shrink-0 w-full animate-shimmer relative overflow-hidden rounded-2xl p-4 bg-gradient-to-r from-[#1e3a8a] via-[#4c1d95] to-[#1a1026] flex items-center justify-between gap-3 border border-white/15">
+            <div class="relative z-10 flex-1">
+              <div class="inline-flex items-center gap-1.5 bg-black/30 px-2.5 py-0.5 rounded-full text-[9px] font-black text-cyan-200 uppercase tracking-wider">
+                🛡️ Transaksi Aman
+              </div>
+              <h2 class="text-sm font-black mt-1.5 leading-snug">Jasa Rekber Anti Penipu</h2>
+              <p class="text-[10px] text-white/90 mt-1 leading-relaxed">
+                Takut kena tipu? Gunakan admin resmi Moon Store untuk proses jual beli yang aman & transparan.
+              </p>
+            </div>
+            <img src="https://placehold.co/160x160/0f172a/ffffff?text=ADMIN" alt="Admin Resmi Moon Store" class="animate-float relative z-10 w-16 h-16 rounded-xl object-cover border-2 border-white/30 shadow-lg shrink-0">
+          </div>
+          <!-- Slide 3 -->
+          <div class="snap-start shrink-0 w-full animate-shimmer relative overflow-hidden rounded-2xl p-4 bg-gradient-to-r from-[#065f46] via-[#047857] to-[#15201d] flex items-center justify-between gap-3 border border-white/15">
+            <div class="relative z-10 flex-1">
+              <div class="inline-flex items-center gap-1.5 bg-black/30 px-2.5 py-0.5 rounded-full text-[9px] font-black text-emerald-200 uppercase tracking-wider">
+                🎮 FF • MLBB • eFootball
+              </div>
+              <h2 class="text-sm font-black mt-1.5 leading-snug">Pilihan Akun Berkelas</h2>
+              <p class="text-[10px] text-white/90 mt-1 leading-relaxed">
+                Harga bersahabat, akun berkualitas, dan respon cepat langsung ke WhatsApp admin resmi.
+              </p>
+            </div>
+            <img src="https://placehold.co/160x160/102920/34d399?text=GAME" alt="Koleksi Akun Game" class="animate-float relative z-10 w-16 h-16 rounded-xl object-cover object-top border-2 border-white/30 shadow-lg shrink-0">
+          </div>
+        </div>
+        <!-- Indikator Titik Banner -->
+        <div id="banner-dots" class="flex justify-center gap-1.5">
+          <span class="banner-dot w-4 h-1.5 rounded-full bg-moon-pink transition-all duration-300"></span>
+          <span class="banner-dot w-1.5 h-1.5 rounded-full bg-white/25 transition-all duration-300"></span>
+          <span class="banner-dot w-1.5 h-1.5 rounded-full bg-white/25 transition-all duration-300"></span>
+        </div>
+      </div>
+      <!-- Search Bar Cepat -->
+      <div class="relative">
+        <input id="home-search" type="text" placeholder="Cari akun FF, ML, atau harga..."
+          onkeydown="if(event.key==='Enter') quickSearch()"
+          class="w-full bg-moon-card border border-moon-border rounded-xl py-3 pl-4 pr-12 text-xs text-white placeholder-[#7d6c8c] outline-none focus:border-moon-pink">
+        <button onclick="quickSearch()" class="absolute right-2 top-1/2 -translate-y-1/2 bg-moon-pink/20 text-moon-pink px-2.5 py-1.5 rounded-lg text-[10px] font-bold">
+          Cari
+        </button>
+      </div>
+      <!-- Tombol Kategori Cepat -->
+      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5">
+        <button onclick="openCategory('Semua')" class="shrink-0 px-3.5 py-1.5 rounded-full text-[11px] font-bold bg-moon-pink text-white">Semua</button>
+        <button onclick="openCategory('FF')" class="shrink-0 px-3.5 py-1.5 rounded-full text-[11px] font-bold bg-moon-card border border-moon-border text-gray-200">Free Fire</button>
+        <button onclick="openCategory('ML')" class="shrink-0 px-3.5 py-1.5 rounded-full text-[11px] font-bold bg-moon-card border border-moon-border text-gray-200">Mobile Legends</button>
+        <button onclick="openCategory('EF')" class="shrink-0 px-3.5 py-1.5 rounded-full text-[11px] font-bold bg-moon-card border border-moon-border text-gray-200">eFootball</button>
+      </div>
+      <!-- Bento Grid Layanan -->
+      <div class="grid grid-cols-2 gap-2.5">
+        <!-- Kartu Utama Besar -->
+        <button onclick="switchTab('katalog')" class="animate-shimmer relative overflow-hidden col-span-2 text-left rounded-2xl p-4 bg-gradient-to-r from-[#2c1238] via-[#1c0f24] to-[#2e0c25] border border-moon-pink/40 flex items-center justify-between cursor-pointer active:scale-[0.98] transition-transform">
+          <div class="relative z-10">
+            <div class="text-[10px] font-black text-moon-pink uppercase tracking-wider">Katalog Resmi</div>
+            <div class="text-lg font-black mt-0.5">BELI AKUN DISINI</div>
+            <div class="text-[11px] text-[#b4a4c2] mt-0.5" id="home-stock-count">Memuat jumlah stok...</div>
+          </div>
+          <div class="relative z-10 animate-glow w-11 h-11 rounded-full bg-moon-pink flex items-center justify-center text-lg font-black shadow-lg shadow-pink-500/30">
+            →
+          </div>
+        </button>
+        <!-- Kartu Flash Sale -->
+        <div id="feat-flashsale" onclick="switchTab('katalog')" class="cursor-pointer rounded-2xl p-3.5 bg-gradient-to-br from-[#381024] to-[#170f1d] border border-pink-500/30 active:scale-[0.98] transition-transform">
+          <div class="flex items-center justify-between">
+            <span class="text-[9px] font-black bg-red-500 px-1.5 py-0.5 rounded text-white">LIVE</span>
+            <span class="text-lg">⚡</span>
+          </div>
+          <div class="text-sm font-black mt-2">FLASH SALE</div>
+          <div class="text-[10px] text-pink-300 font-mono mt-1" id="countdown-timer">02:14:59</div>
+        </div>
+        <!-- Kartu Chat & Rekber -->
+        <div id="feat-rekber" onclick="chatWA('Halo Admin Moon Store, saya mau tanya / pakai jasa rekber.')" class="cursor-pointer rounded-2xl p-3.5 bg-gradient-to-br from-[#0e2d25] to-[#11191a] border border-emerald-500/30 active:scale-[0.98] transition-transform">
+          <div class="flex items-center justify-between">
+            <span class="text-[9px] font-black bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded">AMAN</span>
+            <span class="text-lg">💬</span>
+          </div>
+          <div class="text-sm font-black mt-2">CHAT & REKBER</div>
+          <div class="text-[10px] text-emerald-300 mt-1">Respon Cepat WA</div>
+        </div>
+        <!-- Kartu Jual Akun (Full Width) -->
+        <div id="feat-jual" onclick="chatWA('Halo Admin Moon Store, saya mau jual akun game saya.')" class="col-span-2 cursor-pointer rounded-2xl p-3.5 bg-moon-card border border-moon-border flex items-center justify-between active:scale-[0.98] transition-transform">
+          <div>
+            <div class="text-[10px] font-bold text-yellow-300">💰 DIBELI TUNAI</div>
+            <div class="text-sm font-black mt-0.5">Jual Akun Game Kamu</div>
+            <div class="text-[10px] text-[#9e8ead] mt-0.5">Proses cepat & pembayaran aman via admin resmi</div>
+          </div>
+          <span class="text-2xl">🤝</span>
+        </div>
+        <!-- Kartu Gabung Grup WA -->
+        <div id="feat-grup" onclick="bukaGrupWA()" class="col-span-2 cursor-pointer rounded-2xl p-3.5 bg-gradient-to-r from-[#0b2e22] via-[#0f3d2e] to-[#11241f] border border-emerald-500/40 flex items-center justify-between active:scale-[0.98] transition-transform">
+          <div>
+            <div class="text-[10px] font-black text-emerald-300 uppercase tracking-wider">👥 Komunitas Resmi</div>
+            <div class="text-sm font-black mt-0.5">Gabung Grup Moon Store</div>
+            <div class="text-[10px] text-emerald-100/80 mt-0.5">Info stok terbaru, mabar, & promo eksklusif setiap hari</div>
+          </div>
+          <div class="w-10 h-10 rounded-full bg-emerald-500 text-black flex items-center justify-center text-lg font-black shadow-lg shadow-emerald-500/20 shrink-0">
+            →
+          </div>
+        </div>
+      </div>
+      <!-- Footer -->
+      <div class="text-center text-[10px] text-[#6d5d7a] pt-2 pb-4">
+        © 2026 <b class="text-gray-300">MOON STORE</b> • Marketplace Akun Gaming Amanah
+      </div>
+    </section>
+    <!-- ==================== TAB: KATALOG (BELI AKUN) ==================== -->
+    <section id="tab-katalog
+     
